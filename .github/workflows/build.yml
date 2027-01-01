@@ -29,7 +29,7 @@ jobs:
           make -j2 download || make -j2 download
 
       - name: Build
-        run: make -j2 || make -j1 V=s
+        run: make RTL9617C_CARGO="$(command -v cargo)" RTL9617C_USE_HOST_RUST=0 -j2 || make RTL9617C_CARGO="$(command -v cargo)" RTL9617C_USE_HOST_RUST=0 -j1 V=s
 
       - name: Upload artifact
         uses: actions/upload-artifact@v4
