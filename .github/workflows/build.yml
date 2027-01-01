@@ -3,7 +3,7 @@ on: workflow_dispatch
 
 jobs:
   build:
-    runs-on: ubuntu-22.04
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
 
@@ -18,7 +18,7 @@ jobs:
           sudo swapon /swapfile
           df -h .
           sudo apt-get update
-          sudo apt-get install -y clang lld llvm
+          sudo apt-get install -y clang-18 lld-18 llvm-18
 
       - name: Feeds
         run: ./scripts/feeds update -a && ./scripts/feeds install -a
