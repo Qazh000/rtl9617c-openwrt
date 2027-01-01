@@ -1,0 +1,35 @@
+name: PT1500 Clean Build
+on: workflow_dispatch
+
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Prepare swap & disk
+        run: |
+          sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/share/boost "$AGENT_TOOLSDIRECTORY"
+          sudo fallocate -l 4G /swapfile
+          sudo chmod 600 /swapfile
+          sudo mkswap /swapfile
+          sudo swapon /swapfile
+          df -h .
+
+      - name: Feeds
+        run: ./scripts/feeds update -a && ./scripts/feeds install -a
+
+      - name: Defconfig & download
+        run: |
+          make defconfig
+          make -j2 download || make -j2 download
+
+      - name: Build
+        run: make -j2
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: pt1500-clean
+          path: bin/targets/taurus/generic/*sysupgrade.itb
+          if-no-files-found: error
