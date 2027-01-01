@@ -29,7 +29,7 @@ jobs:
           make -j2 download || make -j2 download
 
       - name: Build
-        run: make -j2
+        run: make -j2 || make -j1 V=s
 
       - name: Upload artifact
         uses: actions/upload-artifact@v4
